@@ -89,11 +89,26 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0d0d1a; co
 /* NOTE */
 .note-box { background:rgba(56,189,248,0.07); border:1px dashed rgba(56,189,248,0.2); border-radius:12px; padding:14px; margin-bottom:12px; font-size:11px; color:rgba(255,255,255,0.4); text-align:center; line-height:1.8; }
 .last-upd { font-size:10px; color:rgba(255,255,255,0.2); text-align:center; padding:10px 0 4px; }
+
+/* SYNC OVERLAY */
+#sync-overlay { position:fixed; inset:0; background:rgba(13,13,26,0.85); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:99999; flex-direction:column; }
+.spinner { width:40px; height:40px; border:4px solid rgba(255,255,255,0.1); border-top-color:#a78bfa; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:16px; }
+@keyframes spin { 100% { transform:rotate(360deg); } }
+.sync-text { font-size:16px; font-weight:700; color:white; margin-bottom:8px; }
+.sync-sub { font-size:12px; color:rgba(255,255,255,0.5); }
 </style>
+
 </head>
 <body>
 
+
+<div id="sync-overlay">
+  <div class="spinner"></div>
+  <div class="sync-text">מסנכרן נתונים...</div>
+  <div class="sync-sub">מושך נתונים מ-Tabit ו-Zester</div>
+</div>
 <!-- PAYWALL -->
+
 <div id="paywall">
   <div class="pw-box">
     <div class="pw-logo">
@@ -117,7 +132,7 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0d0d1a; co
       <img class="h-logo-img" src="https://base44.app/api/apps/69b697029d0cd0fecb49189b/files/mp/public/69b697029d0cd0fecb49189b/a23d2203a_6963469c6_smartplate_logo_insta_320x320px.png" alt="SP" onerror="this.style.display='none'">
       <div>
         <div class="h-branch">Solika <span>Schuster</span></div>
-        <div class="h-month" id="h-month">יוני 2026 — MTD</div>
+        <div class="h-month" id="h-month">יולי 2026 — MTD</div>
       </div>
     </div>
     <button class="sync-btn" onclick="triggerSync()">🔄 סנכרן</button>
@@ -125,148 +140,148 @@ body { font-family: system-ui, -apple-system, sans-serif; background:#0d0d1a; co
 
   <!-- TABS -->
   <div class="tabs-bar">
-    <button class="tab-btn active" id="tab-jun" onclick="switchTab('jun')">יוני 2026 — MTD</button>
-    <button class="tab-btn" id="tab-may" onclick="switchTab('may')">מאי 2026</button>
+    <button class="tab-btn active" id="tab-jul" onclick="switchTab('jul')">יולי 2026 — MTD</button>
+    <button class="tab-btn" id="tab-__JUN__" onclick="switchTab('__JUN__')">יוני 2026</button>
   </div>
 
-  <!-- JUNE PANE -->
-  <div class="tab-pane active" id="pane-jun">
+  <!-- JULE PANE -->
+  <div class="tab-pane active" id="pane-jul">
     <div class="container">
 
-      <div class="hero gray" id="jun-hero">
+      <div class="hero gray" id="jul-hero">
         <div>
           <div class="lbl">סה"כ עלויות מתוך מכירות</div>
-          <div class="big" id="jun-total-pct">—</div>
-          <div class="sub" id="jun-hero-sub">ממתין לנתונים</div>
+          <div class="big" id="jul-total-pct">—</div>
+          <div class="sub" id="jul-hero-sub">ממתין לנתונים</div>
         </div>
-        <div style="font-size:36px" id="jun-hero-emoji">⏳</div>
+        <div style="font-size:36px" id="jul-hero-emoji">⏳</div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi blue"><div class="kpi-lbl">מכירות ברוטו</div><div class="kpi-val" id="jun-k-sales-vat">—</div><div class="kpi-sub">כולל מע"מ</div></div>
-        <div class="kpi cyan"><div class="kpi-lbl">מכירות נטו</div><div class="kpi-val" id="jun-k-sales-net">—</div><div class="kpi-sub">ללא מע"מ</div></div>
-        <div class="kpi green"><div class="kpi-lbl">ימים</div><div class="kpi-val" id="jun-k-days">—</div><div class="kpi-sub" id="jun-k-avg">ממוצע יומי</div></div>
-        <div class="kpi violet"><div class="kpi-lbl">עודכן</div><div class="kpi-val" style="font-size:12px;" id="jun-k-updated">—</div><div class="kpi-sub">עדכון אחרון</div></div>
+        <div class="kpi blue"><div class="kpi-lbl">מכירות ברוטו</div><div class="kpi-val" id="jul-k-sales-vat">—</div><div class="kpi-sub">כולל מע"מ</div></div>
+        <div class="kpi cyan"><div class="kpi-lbl">מכירות נטו</div><div class="kpi-val" id="jul-k-sales-net">—</div><div class="kpi-sub">ללא מע"מ</div></div>
+        <div class="kpi green"><div class="kpi-lbl">ימים</div><div class="kpi-val" id="jul-k-days">—</div><div class="kpi-sub" id="jul-k-avg">ממוצע יומי</div></div>
+        <div class="kpi violet"><div class="kpi-lbl">עודכן</div><div class="kpi-val" style="font-size:12px;" id="jul-k-updated">—</div><div class="kpi-sub">עדכון אחרון</div></div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi yellow">
           <div class="kpi-lbl">שכר עבודה</div>
-          <div class="kpi-val" id="jun-k-labor">—</div>
-          <div class="kpi-sub" id="jun-k-labor-pct">—</div>
-          <div class="bar"><div class="bf o" id="jun-bar-labor" style="width:0%"></div></div>
+          <div class="kpi-val" id="jul-k-labor">—</div>
+          <div class="kpi-sub" id="jul-k-labor-pct">—</div>
+          <div class="bar"><div class="bf o" id="jul-bar-labor" style="width:0%"></div></div>
         </div>
         <div class="kpi red">
           <div class="kpi-lbl">עלות מזון</div>
-          <div class="kpi-val" id="jun-k-food">—</div>
-          <div class="kpi-sub" id="jun-k-food-pct">ממתין Zester</div>
-          <div class="bar"><div class="bf r" id="jun-bar-food" style="width:0%"></div></div>
+          <div class="kpi-val" id="jul-k-food">—</div>
+          <div class="kpi-sub" id="jul-k-food-pct">ממתין Zester</div>
+          <div class="bar"><div class="bf r" id="jul-bar-food" style="width:0%"></div></div>
         </div>
         <div class="kpi orange">
           <div class="kpi-lbl">Wolt (עמלה 24%)</div>
-          <div class="kpi-val" id="jun-k-wolt">—</div>
-          <div class="kpi-sub" id="jun-k-wolt-pct">—</div>
-          <div class="bar"><div class="bf w" id="jun-bar-wolt" style="width:0%"></div></div>
+          <div class="kpi-val" id="jul-k-wolt">—</div>
+          <div class="kpi-sub" id="jul-k-wolt-pct">—</div>
+          <div class="bar"><div class="bf w" id="jul-bar-wolt" style="width:0%"></div></div>
         </div>
         <div class="kpi blue">
           <div class="kpi-lbl">סה"כ עלויות</div>
-          <div class="kpi-val" id="jun-k-total-pct">—</div>
+          <div class="kpi-val" id="jul-k-total-pct">—</div>
           <div class="kpi-sub">יעד: מתחת ל-63%</div>
-          <div class="bar"><div class="bf b" id="jun-bar-total" style="width:0%"></div></div>
+          <div class="bar"><div class="bf b" id="jul-bar-total" style="width:0%"></div></div>
         </div>
       </div>
 
-      <div class="note-box" id="jun-food-note">
+      <div class="note-box" id="jul-food-note">
         🛒 עלות מזון — ממתין לסנכרון Zester<br>
         <small>לחץ "סנכרן" לעדכון ידני</small>
       </div>
 
       <div class="section">
-        <div class="s-title">פירוט עלויות — יוני MTD</div>
-        <div class="cr"><div class="l">שכר עבודה<div class="src">Tabit API</div></div><div class="v" id="jun-cr-labor">—</div></div>
-        <div class="cr"><div class="l">עלות מזון<div class="src">Zester</div></div><div class="v" id="jun-cr-food">—</div></div>
-        <div class="cr"><div class="l">עמלת Wolt (24%)<div class="src">Tabit Payments</div></div><div class="v" id="jun-cr-wolt-comm">—</div></div>
-        <div class="cr total-row"><div class="l">סה"כ עלויות</div><div class="v" id="jun-cr-total">—</div></div>
+        <div class="s-title">פירוט עלויות — יולי MTD</div>
+        <div class="cr"><div class="l">שכר עבודה<div class="src">Tabit API</div></div><div class="v" id="jul-cr-labor">—</div></div>
+        <div class="cr"><div class="l">עלות מזון<div class="src">Zester</div></div><div class="v" id="jul-cr-food">—</div></div>
+        <div class="cr"><div class="l">עמלת Wolt (24%)<div class="src">Tabit Payments</div></div><div class="v" id="jul-cr-wolt-comm">—</div></div>
+        <div class="cr total-row"><div class="l">סה"כ עלויות</div><div class="v" id="jul-cr-total">—</div></div>
       </div>
 
       <div class="section">
-        <div class="s-title">Wolt — פירוט יוני</div>
+        <div class="s-title">Wolt — פירוט יולי</div>
         <div class="wolt-card">
-          <div class="cr" style="background:transparent;padding:4px 0;margin-bottom:4px;"><div class="l">מכירות Wolt ברוטו</div><div class="v" id="jun-wolt-sales">—</div></div>
-          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">עמלה 24%</div><div class="v" id="jun-wolt-commission">—</div></div>
-          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">% מסה"כ מכירות ברוטו</div><div class="v" id="jun-wolt-pct-of-sales">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;margin-bottom:4px;"><div class="l">מכירות Wolt ברוטו</div><div class="v" id="jul-wolt-sales">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">עמלה 24%</div><div class="v" id="jul-wolt-commission">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">% מסה"כ מכירות ברוטו</div><div class="v" id="jul-wolt-pct-of-sales">—</div></div>
         </div>
       </div>
 
-      <div class="last-upd" id="jun-last-upd"></div>
+      <div class="last-upd" id="jul-last-upd"></div>
     </div>
   </div>
 
-  <!-- MAY PANE -->
-  <div class="tab-pane" id="pane-may">
+  <!-- JUN PANE -->
+  <div class="tab-pane" id="pane-__JUN__">
     <div class="container">
 
-      <div class="hero gray" id="may-hero">
+      <div class="hero gray" id="__JUN__-hero">
         <div>
           <div class="lbl">סה"כ עלויות מתוך מכירות</div>
-          <div class="big" id="may-total-pct">—</div>
-          <div class="sub" id="may-hero-sub">—</div>
+          <div class="big" id="__JUN__-total-pct">—</div>
+          <div class="sub" id="__JUN__-hero-sub">—</div>
         </div>
-        <div style="font-size:36px" id="may-hero-emoji">📊</div>
+        <div style="font-size:36px" id="__JUN__-hero-emoji">📊</div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi blue"><div class="kpi-lbl">מכירות ברוטו</div><div class="kpi-val" id="may-k-sales-vat">—</div><div class="kpi-sub">כולל מע"מ</div></div>
-        <div class="kpi cyan"><div class="kpi-lbl">מכירות נטו</div><div class="kpi-val" id="may-k-sales-net">—</div><div class="kpi-sub">ללא מע"מ</div></div>
-        <div class="kpi green"><div class="kpi-lbl">ימים פעילים</div><div class="kpi-val" id="may-k-days">25</div><div class="kpi-sub" id="may-k-daily-avg">ממוצע יומי</div></div>
-        <div class="kpi violet"><div class="kpi-lbl">עודכן</div><div class="kpi-val" style="font-size:12px;" id="may-k-updated">—</div><div class="kpi-sub">עדכון אחרון</div></div>
+        <div class="kpi blue"><div class="kpi-lbl">מכירות ברוטו</div><div class="kpi-val" id="__JUN__-k-sales-vat">—</div><div class="kpi-sub">כולל מע"מ</div></div>
+        <div class="kpi cyan"><div class="kpi-lbl">מכירות נטו</div><div class="kpi-val" id="__JUN__-k-sales-net">—</div><div class="kpi-sub">ללא מע"מ</div></div>
+        <div class="kpi green"><div class="kpi-lbl">ימים פעילים</div><div class="kpi-val" id="__JUN__-k-days">25</div><div class="kpi-sub" id="__JUN__-k-daily-avg">ממוצע יומי</div></div>
+        <div class="kpi violet"><div class="kpi-lbl">עודכן</div><div class="kpi-val" style="font-size:12px;" id="__JUN__-k-updated">—</div><div class="kpi-sub">עדכון אחרון</div></div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi yellow">
           <div class="kpi-lbl">שכר עבודה</div>
-          <div class="kpi-val" id="may-k-labor">—</div>
-          <div class="kpi-sub" id="may-k-labor-pct">—</div>
-          <div class="bar"><div class="bf o" id="may-bar-labor" style="width:0%"></div></div>
+          <div class="kpi-val" id="__JUN__-k-labor">—</div>
+          <div class="kpi-sub" id="__JUN__-k-labor-pct">—</div>
+          <div class="bar"><div class="bf o" id="__JUN__-bar-labor" style="width:0%"></div></div>
         </div>
         <div class="kpi red">
           <div class="kpi-lbl">עלות מזון</div>
-          <div class="kpi-val" id="may-k-food">—</div>
-          <div class="kpi-sub" id="may-k-food-pct">ממתין Zester</div>
-          <div class="bar"><div class="bf r" id="may-bar-food" style="width:0%"></div></div>
+          <div class="kpi-val" id="__JUN__-k-food">—</div>
+          <div class="kpi-sub" id="__JUN__-k-food-pct">ממתין Zester</div>
+          <div class="bar"><div class="bf r" id="__JUN__-bar-food" style="width:0%"></div></div>
         </div>
         <div class="kpi orange">
           <div class="kpi-lbl">Wolt (עמלה 24%)</div>
-          <div class="kpi-val" id="may-k-wolt">—</div>
-          <div class="kpi-sub" id="may-k-wolt-pct">—</div>
-          <div class="bar"><div class="bf w" id="may-bar-wolt" style="width:0%"></div></div>
+          <div class="kpi-val" id="__JUN__-k-wolt">—</div>
+          <div class="kpi-sub" id="__JUN__-k-wolt-pct">—</div>
+          <div class="bar"><div class="bf w" id="__JUN__-bar-wolt" style="width:0%"></div></div>
         </div>
         <div class="kpi blue">
           <div class="kpi-lbl">סה"כ עלויות</div>
-          <div class="kpi-val" id="may-k-total-pct">—</div>
+          <div class="kpi-val" id="__JUN__-k-total-pct">—</div>
           <div class="kpi-sub">יעד: מתחת ל-63%</div>
-          <div class="bar"><div class="bf b" id="may-bar-total" style="width:0%"></div></div>
+          <div class="bar"><div class="bf b" id="__JUN__-bar-total" style="width:0%"></div></div>
         </div>
       </div>
 
       <div class="section">
-        <div class="s-title">פירוט עלויות — מאי 2026</div>
-        <div class="cr"><div class="l">שכר עבודה<div class="src">Tabit API</div></div><div class="v" id="may-cr-labor">—</div></div>
-        <div class="cr"><div class="l">עלות מזון<div class="src">Zester</div></div><div class="v" id="may-cr-food">—</div></div>
-        <div class="cr"><div class="l">עמלת Wolt (24%)<div class="src">Tabit Payments</div></div><div class="v" id="may-cr-wolt-comm">—</div></div>
-        <div class="cr total-row"><div class="l">סה"כ עלויות</div><div class="v" id="may-cr-total">—</div></div>
+        <div class="s-title">פירוט עלויות — יוני 2026</div>
+        <div class="cr"><div class="l">שכר עבודה<div class="src">Tabit API</div></div><div class="v" id="__JUN__-cr-labor">—</div></div>
+        <div class="cr"><div class="l">עלות מזון<div class="src">Zester</div></div><div class="v" id="__JUN__-cr-food">—</div></div>
+        <div class="cr"><div class="l">עמלת Wolt (24%)<div class="src">Tabit Payments</div></div><div class="v" id="__JUN__-cr-wolt-comm">—</div></div>
+        <div class="cr total-row"><div class="l">סה"כ עלויות</div><div class="v" id="__JUN__-cr-total">—</div></div>
       </div>
 
       <div class="section">
-        <div class="s-title">Wolt — פירוט מאי</div>
+        <div class="s-title">Wolt — פירוט יוני</div>
         <div class="wolt-card">
-          <div class="cr" style="background:transparent;padding:4px 0;margin-bottom:4px;"><div class="l">מכירות Wolt ברוטו</div><div class="v" id="may-wolt-sales">—</div></div>
-          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">עמלה 24%</div><div class="v" id="may-wolt-commission">—</div></div>
-          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">% מסה"כ מכירות ברוטו</div><div class="v" id="may-wolt-pct-of-sales">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;margin-bottom:4px;"><div class="l">מכירות Wolt ברוטו</div><div class="v" id="__JUN__-wolt-sales">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">עמלה 24%</div><div class="v" id="__JUN__-wolt-commission">—</div></div>
+          <div class="cr" style="background:transparent;padding:4px 0;"><div class="l">% מסה"כ מכירות ברוטו</div><div class="v" id="__JUN__-wolt-pct-of-sales">—</div></div>
         </div>
       </div>
 
-      <div class="last-upd" id="may-last-upd"></div>
+      <div class="last-upd" id="__JUN__-last-upd"></div>
     </div>
   </div>
 </div><!-- /app -->
@@ -281,27 +296,30 @@ const ROSA  = 'https://rosa-6d8ebb9e.base44.app/api/functions';
 // wolt_pct  = (wolt_vat * 0.24) / sales_VAT * 100  ← ONLY Wolt from GROSS
 
 const S = {
-  may: {
-    salesVat: 429255.52, salesNet: 363775.86,
-    labor: 79652.43, food: 0, wolt: 185601.50,
-    lastUpdated: '2026-06-08T22:00:00'
-  },
   jun: {
-    salesVat: 109020.10, salesNet: 92389.92,
-    labor: 22354.64, food: 0, wolt: 50004.20,
-    lastUpdated: '2026-06-08T22:00:00'
+    salesVat: 109020.1, salesNet: 92389.92,
+    labor: 22354.64, food: 0, wolt: 50004.2,
+    diners: 0,
+    vendors: [],
+    lastUpdated: '2026-06-17T22:30:00'
+  },
+  jul: {
+    salesVat: 0, salesNet: 0,
+    labor: 0, food: 0, wolt: 0,
+    diners: 0,
+    lastUpdated: '2026-07-07T00:00:00'
   }
 };
 
-let activeTab = 'jun';
+let activeTab = 'jul';
 
 function fmt(n){ return n>=1000?'₪'+(n/1000).toFixed(1)+'K':'₪'+Math.round(n).toLocaleString('he-IL'); }
 function fmtFull(n){ return '₪'+Math.round(n).toLocaleString('he-IL'); }
 function el(id,v){ const e=document.getElementById(id); if(e) e.textContent=v; }
 function barW(id,pct){ const e=document.getElementById(id); if(e) e.style.width=Math.min(100,Math.max(0,pct))+'%'; }
 
-function renderMay(){
-  const s = S.may;
+function render__JUN_C__(){
+  const s = S.__JUN__;
   const wc = Math.round(s.wolt * 0.24);
   const lp = s.salesNet > 0 ? s.labor / s.salesNet * 100 : 0;
   const fp = s.salesNet > 0 && s.food > 0 ? s.food / s.salesNet * 100 : 0;
@@ -309,46 +327,46 @@ function renderMay(){
   const tp = lp + fp + wp;
   const hasFood = s.food > 0;
 
-  const heroEl = document.getElementById('may-hero');
+  const heroEl = document.getElementById('__JUN__-hero');
   heroEl.className = 'hero ' + (tp > 0 ? (tp < 63 ? 'green' : tp < 70 ? 'orange' : 'red') : 'gray');
-  el('may-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
-  el('may-hero-sub', 'שכר ' + lp.toFixed(1) + '% (נטו) | Wolt ' + wp.toFixed(1) + '% (ברוטו)' + (hasFood ? ' | מזון ' + fp.toFixed(1) + '% (נטו)' : ' | מזון: ממתין'));
-  el('may-hero-emoji', tp > 0 ? (tp < 63 ? '🟢' : tp < 70 ? '🟡' : '🔴') : '📊');
+  el('__JUN__-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
+  el('__JUN__-hero-sub', 'שכר ' + lp.toFixed(1) + '% (נטו) | Wolt ' + wp.toFixed(1) + '% (ברוטו)' + (hasFood ? ' | מזון ' + fp.toFixed(1) + '% (נטו)' : ' | מזון: ממתין'));
+  el('__JUN__-hero-emoji', tp > 0 ? (tp < 63 ? '🟢' : tp < 70 ? '🟡' : '🔴') : '📊');
 
-  el('may-k-sales-vat', fmt(s.salesVat));
-  el('may-k-sales-net', fmt(s.salesNet));
-  el('may-k-daily-avg', 'ממוצע: ₪' + Math.round(s.salesVat / 25).toLocaleString('he-IL'));
-  el('may-k-updated', s.lastUpdated ? new Date(s.lastUpdated).toLocaleDateString('he-IL') : '—');
+  el('__JUN__-k-sales-vat', fmt(s.salesVat));
+  el('__JUN__-k-sales-net', fmt(s.salesNet));
+  el('__JUN__-k-daily-avg', 'ממוצע: ₪' + Math.round(s.salesVat / 25).toLocaleString('he-IL'));
+  el('__JUN__-k-updated', s.lastUpdated ? new Date(s.lastUpdated).toLocaleDateString('he-IL') : '—');
 
-  el('may-k-labor', fmt(s.labor));
-  el('may-k-labor-pct', lp.toFixed(1) + '% מנטו');
-  barW('may-bar-labor', lp / 50 * 100);
+  el('__JUN__-k-labor', fmt(s.labor));
+  el('__JUN__-k-labor-pct', lp.toFixed(1) + '% מנטו');
+  barW('__JUN__-bar-labor', lp / 50 * 100);
 
-  el('may-k-food', hasFood ? fmt(s.food) : '—');
-  el('may-k-food-pct', hasFood ? fp.toFixed(1) + '% מנטו' : 'ממתין Zester');
-  barW('may-bar-food', fp / 50 * 100);
+  el('__JUN__-k-food', hasFood ? fmt(s.food) : '—');
+  el('__JUN__-k-food-pct', hasFood ? fp.toFixed(1) + '% מנטו' : 'ממתין Zester');
+  barW('__JUN__-bar-food', fp / 50 * 100);
 
-  el('may-k-wolt', fmt(wc));
-  el('may-k-wolt-pct', wp.toFixed(1) + '% מברוטו');
-  barW('may-bar-wolt', wp / 15 * 100);
+  el('__JUN__-k-wolt', fmt(wc));
+  el('__JUN__-k-wolt-pct', wp.toFixed(1) + '% מברוטו');
+  barW('__JUN__-bar-wolt', wp / 15 * 100);
 
-  el('may-k-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
-  barW('may-bar-total', (tp||lp+wp) / 80 * 100);
+  el('__JUN__-k-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
+  barW('__JUN__-bar-total', (tp||lp+wp) / 80 * 100);
 
-  el('may-cr-labor', fmtFull(s.labor));
-  el('may-cr-food', hasFood ? fmtFull(s.food) : '—');
-  el('may-cr-wolt-comm', fmtFull(wc));
-  el('may-cr-total', fmtFull(s.labor + (s.food||0) + wc));
+  el('__JUN__-cr-labor', fmtFull(s.labor));
+  el('__JUN__-cr-food', hasFood ? fmtFull(s.food) : '—');
+  el('__JUN__-cr-wolt-comm', fmtFull(wc));
+  el('__JUN__-cr-total', fmtFull(s.labor + (s.food||0) + wc));
 
-  el('may-wolt-sales', fmtFull(s.wolt));
-  el('may-wolt-commission', fmtFull(wc));
-  el('may-wolt-pct-of-sales', wp.toFixed(1) + '% ממכירות ברוטו');
+  el('__JUN__-wolt-sales', fmtFull(s.wolt));
+  el('__JUN__-wolt-commission', fmtFull(wc));
+  el('__JUN__-wolt-pct-of-sales', wp.toFixed(1) + '% ממכירות ברוטו');
 
-  el('may-last-upd', s.lastUpdated ? 'עדכון: ' + new Date(s.lastUpdated).toLocaleString('he-IL') : '');
+  el('__JUN__-last-upd', s.lastUpdated ? 'עדכון: ' + new Date(s.lastUpdated).toLocaleString('he-IL') : '');
 }
 
-function renderJun(){
-  const s = S.jun;
+function renderJul(){
+  const s = S.jul;
   const wc = Math.round(s.wolt * 0.24);
   const hasData = s.salesVat > 0;
   const lp = hasData && s.salesNet > 0 ? (s.labor||0) / s.salesNet * 100 : 0;
@@ -358,88 +376,100 @@ function renderJun(){
   const hasFood = s.food > 0;
   const days = new Date().getDate();
 
-  const heroEl = document.getElementById('jun-hero');
+  const heroEl = document.getElementById('jul-hero');
   if(hasData){
     heroEl.className = 'hero ' + (tp > 0 ? (tp < 63 ? 'green' : tp < 70 ? 'orange' : 'red') : 'gray');
-    el('jun-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
-    el('jun-hero-sub', 'שכר ' + lp.toFixed(1) + '% (נטו) | Wolt ' + wp.toFixed(1) + '% (ברוטו)' + (hasFood ? ' | מזון ' + fp.toFixed(1) + '% (נטו)' : ' | מזון: ממתין'));
-    el('jun-hero-emoji', tp > 0 ? (tp < 63 ? '🟢' : tp < 70 ? '🟡' : '🔴') : '📊');
+    el('jul-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp).toFixed(1)+'%*');
+    el('jul-hero-sub', 'שכר ' + lp.toFixed(1) + '% (נטו) | Wolt ' + wp.toFixed(1) + '% (ברוטו)' + (hasFood ? ' | מזון ' + fp.toFixed(1) + '% (נטו)' : ' | מזון: ממתין'));
+    el('jul-hero-emoji', tp > 0 ? (tp < 63 ? '🟢' : tp < 70 ? '🟡' : '🔴') : '📊');
   } else {
     heroEl.className = 'hero gray';
-    el('jun-total-pct', '—');
-    el('jun-hero-sub', 'ממתין לנתונים');
-    el('jun-hero-emoji', '⏳');
+    el('jul-total-pct', '—');
+    el('jul-hero-sub', 'ממתין לנתונים');
+    el('jul-hero-emoji', '⏳');
   }
 
-  el('jun-k-sales-vat', hasData ? fmt(s.salesVat) : '—');
-  el('jun-k-sales-net', hasData ? fmt(s.salesNet) : '—');
-  el('jun-k-days', days);
-  el('jun-k-avg', hasData ? 'ממוצע: ₪' + Math.round(s.salesVat / days).toLocaleString('he-IL') : 'ממוצע: —');
-  el('jun-k-updated', s.lastUpdated ? new Date(s.lastUpdated).toLocaleDateString('he-IL') : '—');
+  el('jul-k-sales-vat', hasData ? fmt(s.salesVat) : '—');
+  el('jul-k-sales-net', hasData ? fmt(s.salesNet) : '—');
+  el('jul-k-days', days);
+  el('jul-k-avg', hasData ? 'ממוצע: ₪' + Math.round(s.salesVat / days).toLocaleString('he-IL') : 'ממוצע: —');
+  el('jul-k-updated', s.lastUpdated ? new Date(s.lastUpdated).toLocaleDateString('he-IL') : '—');
 
-  el('jun-k-labor', (s.labor||0) > 0 ? fmt(s.labor) : '—');
-  el('jun-k-labor-pct', lp > 0 ? lp.toFixed(1) + '% מנטו' : '—');
-  barW('jun-bar-labor', lp / 50 * 100);
+  el('jul-k-labor', (s.labor||0) > 0 ? fmt(s.labor) : '—');
+  el('jul-k-labor-pct', lp > 0 ? lp.toFixed(1) + '% מנטו' : '—');
+  barW('jul-bar-labor', lp / 50 * 100);
 
-  el('jun-k-food', hasFood ? fmt(s.food) : '—');
-  el('jun-k-food-pct', hasFood ? fp.toFixed(1) + '% מנטו' : 'ממתין Zester');
-  barW('jun-bar-food', fp / 50 * 100);
+  el('jul-k-food', hasFood ? fmt(s.food) : '—');
+  el('jul-k-food-pct', hasFood ? fp.toFixed(1) + '% מנטו' : 'ממתין Zester');
+  barW('jul-bar-food', fp / 50 * 100);
 
-  el('jun-k-wolt', wc > 0 ? fmt(wc) : '—');
-  el('jun-k-wolt-pct', wp > 0 ? wp.toFixed(1) + '% מברוטו' : '—');
-  barW('jun-bar-wolt', wp / 15 * 100);
+  el('jul-k-wolt', wc > 0 ? fmt(wc) : '—');
+  el('jul-k-wolt-pct', wp > 0 ? wp.toFixed(1) + '% מברוטו' : '—');
+  barW('jul-bar-wolt', wp / 15 * 100);
 
-  el('jun-k-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp) > 0 ? (lp+wp).toFixed(1)+'%*' : '—');
-  barW('jun-bar-total', (tp||lp+wp) / 80 * 100);
+  el('jul-k-total-pct', tp > 0 ? tp.toFixed(1) + '%' : (lp+wp) > 0 ? (lp+wp).toFixed(1)+'%*' : '—');
+  barW('jul-bar-total', (tp||lp+wp) / 80 * 100);
 
-  el('jun-cr-labor', (s.labor||0) > 0 ? fmtFull(s.labor) : '—');
-  el('jun-cr-food', hasFood ? fmtFull(s.food) : '—');
-  el('jun-cr-wolt-comm', wc > 0 ? fmtFull(wc) : '—');
-  el('jun-cr-total', fmtFull((s.labor||0) + (s.food||0) + wc));
+  el('jul-cr-labor', (s.labor||0) > 0 ? fmtFull(s.labor) : '—');
+  el('jul-cr-food', hasFood ? fmtFull(s.food) : '—');
+  el('jul-cr-wolt-comm', wc > 0 ? fmtFull(wc) : '—');
+  el('jul-cr-total', fmtFull((s.labor||0) + (s.food||0) + wc));
 
-  el('jun-wolt-sales', (s.wolt||0) > 0 ? fmtFull(s.wolt) : '—');
-  el('jun-wolt-commission', wc > 0 ? fmtFull(wc) : '—');
-  el('jun-wolt-pct-of-sales', hasData && wc > 0 ? wp.toFixed(1) + '% ממכירות ברוטו' : '—');
+  el('jul-wolt-sales', (s.wolt||0) > 0 ? fmtFull(s.wolt) : '—');
+  el('jul-wolt-commission', wc > 0 ? fmtFull(wc) : '—');
+  el('jul-wolt-pct-of-sales', hasData && wc > 0 ? wp.toFixed(1) + '% ממכירות ברוטו' : '—');
 
-  el('jun-last-upd', s.lastUpdated ? 'עדכון: ' + new Date(s.lastUpdated).toLocaleString('he-IL') : '');
+  el('jul-last-upd', s.lastUpdated ? 'עדכון: ' + new Date(s.lastUpdated).toLocaleString('he-IL') : '');
 
   // Hide food note if food is loaded
-  const noteEl = document.getElementById('jun-food-note');
+  const noteEl = document.getElementById('jul-food-note');
   if(noteEl) noteEl.style.display = hasFood ? 'none' : 'block';
 }
 
-function renderAll(){ renderMay(); renderJun(); }
+function renderAll(){ render__JUN_C__(); renderJul(); }
 
 function switchTab(t){
   activeTab = t;
-  ['jun','may'].forEach(x=>{
+  ['jul','__JUN__'].forEach(x=>{
     document.getElementById('tab-'+x).classList.toggle('active', x===t);
     document.getElementById('pane-'+x).classList.toggle('active', x===t);
   });
-  el('h-month', t==='jun' ? 'יוני 2026 — MTD' : 'מאי 2026');
+  el('h-month', t==='jul' ? 'יולי 2026 — MTD' : 'יוני 2026');
 }
 
 async function loadFromRosa(){
-  // Load June schuster data from solikaSync
+  // Load Jule schuster data from solikaSync
   try {
     const r = await fetch(ROSA+'/solikaSync', {cache:'no-store'});
     if(r.ok){
       const raw = await r.json();
       const d = raw.schuster || {};
-      if(d.sales_vat && d.sales_vat > 0) S.jun.salesVat = d.sales_vat;
-      if(d.sales_net && d.sales_net > 0) S.jun.salesNet = d.sales_net;
-      if(d.labor && d.labor > 0)         S.jun.labor    = d.labor;
-      if(d.food  && d.food  > 0)         S.jun.food     = d.food;
-      if(d.wolt_vat && d.wolt_vat > 0)   S.jun.wolt     = d.wolt_vat;
-      if(raw.last_updated) S.jun.lastUpdated = raw.last_updated;
+      if(d.sales_vat && d.sales_vat > 0) S.jul.salesVat = d.sales_vat;
+      if(d.sales_net && d.sales_net > 0) S.jul.salesNet = d.sales_net;
+      if(d.labor && d.labor > 0)         S.jul.labor    = d.labor;
+      if(d.food  && d.food  > 0)         S.jul.food     = d.food;
+      if(d.wolt_vat && d.wolt_vat > 0)   S.jul.wolt     = d.wolt_vat;
+      if(raw.last_updated) S.jul.lastUpdated = raw.last_updated;
     }
   } catch(e){}
   renderAll();
 }
 
 async function triggerSync(){
+  const overlay = document.getElementById('sync-overlay');
+  overlay.style.display = 'flex';
   try {
     await fetch(ROSA+'/solikaTriggerSync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    setTimeout(async () => {
+      await loadFromRosa();
+      overlay.style.display = 'none';
+      alert('הנתונים עודכנו בהצלחה!');
+    }, 5000);
+  } catch(e){
+    overlay.style.display = 'none';
+    alert('שגיאה בסנכרון הנתונים. נסה שוב מאוחר יותר.');
+  }
+},body:'{}'});
     setTimeout(()=>loadFromRosa(), 4000);
   } catch(e){}
 }
